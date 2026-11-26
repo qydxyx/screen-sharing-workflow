@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>bundleid</key>
+	<string>com.qydxyx.alfred.screensharing</string>
+	<key>category</key>
+	<string>Productivity</string>
+	<key>connections</key>
+	<dict>
+		<key>3E9D82C1-4E56-4D72-9C1B-100000000001</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3E9D82C1-4E56-4D72-9C1B-100000000002</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+		<key>3E9D82C1-4E56-4D72-9C1B-100000000002</key>
+		<array>
+			<dict>
+				<key>destinationuid</key>
+				<string>3E9D82C1-4E56-4D72-9C1B-100000000003</string>
+				<key>modifiers</key>
+				<integer>0</integer>
+				<key>modifiersubtext</key>
+				<string></string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>3E9D82C1-4E56-4D72-9C1B-100000000004</string>
+				<key>modifiers</key>
+				<integer>1048576</integer>
+				<key>modifiersubtext</key>
+				<string>复制 VNC 地址到剪贴板</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+			<dict>
+				<key>destinationuid</key>
+				<string>3E9D82C1-4E56-4D72-9C1B-100000000005</string>
+				<key>modifiers</key>
+				<integer>524288</integer>
+				<key>modifiersubtext</key>
+				<string>打开 Screen Sharing 主窗口</string>
+				<key>vitoclose</key>
+				<false/>
+			</dict>
+		</array>
+	</dict>
+	<key>createdby</key>
+	<string>Custom</string>
+	<key>description</key>
+	<string>快速唤出 macOS Screen Sharing 已保存的远程桌面并一键连接</string>
+	<key>disabled</key>
+	<false/>
+	<key>name</key>
+	<string>Screen Sharing</string>
+	<key>objects</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>action</key>
+				<integer>0</integer>
+				<key>argument</key>
+				<integer>0</integer>
+				<key>focusedappvariable</key>
+				<false/>
+				<key>focusedappvariablename</key>
+				<string></string>
+				<key>hotkey</key>
+				<integer>0</integer>
+				<key>hotmod</key>
+				<integer>0</integer>
+				<key>hotstring</key>
+				<string></string>
+				<key>leftcursor</key>
+				<false/>
+				<key>modsmode</key>
+				<integer>0</integer>
+				<key>relatedAppsMode</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.trigger.hotkey</string>
+			<key>uid</key>
+			<string>3E9D82C1-4E56-4D72-9C1B-100000000001</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>alfredfiltersresults</key>
+				<false/>
+				<key>alfredfiltersresultsmatchmode</key>
+				<integer>0</integer>
+				<key>argumenttreatemptyqueryasnil</key>
+				<true/>
+				<key>argumenttrimmode</key>
+				<integer>0</integer>
+				<key>argumenttype</key>
+				<integer>1</integer>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>keyword</key>
+				<string>{var:keyword}</string>
+				<key>queuedelaycustom</key>
+				<integer>1</integer>
+				<key>queuedelayimmediatelyinitially</key>
+				<true/>
+				<key>queuedelaymode</key>
+				<integer>0</integer>
+				<key>queuemode</key>
+				<integer>2</integer>
+				<key>runningsubtext</key>
+				<string>正在读取 Screen Sharing 已保存的机器...</string>
+				<key>script</key>
+				<string>/usr/bin/python3 list_connections.py "$1"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>subtext</key>
+				<string>列出并快速连接 macOS 屏幕共享已保存的远程桌面</string>
+				<key>title</key>
+				<string>Screen Sharing 远程桌面</string>
+				<key>type</key>
+				<integer>0</integer>
+				<key>withspace</key>
+				<true/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.input.scriptfilter</string>
+			<key>uid</key>
+			<string>3E9D82C1-4E56-4D72-9C1B-100000000002</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>if [ "$1" = "__OPEN_APP__" ] || [ -z "$1" ]; then
+  open -a "Screen Sharing"
+else
+  open "$1"
+fi</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>3E9D82C1-4E56-4D72-9C1B-100000000003</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>autopaste</key>
+				<false/>
+				<key>clipboardtext</key>
+				<string>{query}</string>
+				<key>ignoredynamicplaceholders</key>
+				<false/>
+				<key>transient</key>
+				<false/>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.output.clipboard</string>
+			<key>uid</key>
+			<string>3E9D82C1-4E56-4D72-9C1B-100000000004</string>
+			<key>version</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>concurrently</key>
+				<false/>
+				<key>escaping</key>
+				<integer>102</integer>
+				<key>script</key>
+				<string>open -a "Screen Sharing"</string>
+				<key>scriptargtype</key>
+				<integer>1</integer>
+				<key>scriptfile</key>
+				<string></string>
+				<key>type</key>
+				<integer>0</integer>
+			</dict>
+			<key>type</key>
+			<string>alfred.workflow.action.script</string>
+			<key>uid</key>
+			<string>3E9D82C1-4E56-4D72-9C1B-100000000005</string>
+			<key>version</key>
+			<integer>2</integer>
+		</dict>
+	</array>
+	<key>readme</key>
+	<string>快速唤出 macOS 系统自带 Screen Sharing 已保存的远程桌面并一键打开。
+
+用法：
+- 输入关键词 ss（可在「Configure Workflow...」中自定义），立即列出已保存的机器（按最近连接排序）
+- 默认以「标准模式」直连，自动跳过「选择屏幕共享类型」弹窗；可在「Configure Workflow...」中切回「每次询问」
+- 继续输入机器名、IP 或用户名可即时筛选，也可直接输入未保存的 IP / 用户名@IP 直连
+- ↩ 回车：直接连接该远程桌面
+- ⌘↩：复制 VNC 地址到剪贴板
+- ⌥↩：打开 Screen Sharing 主窗口
+- 可选：双击左侧 Hotkey 节点绑定全局快捷键，一键唤出列表</string>
+	<key>uidata</key>
+	<dict>
+		<key>3E9D82C1-4E56-4D72-9C1B-100000000001</key>
+		<dict>
+			<key>xpos</key>
+			<real>60</real>
+			<key>ypos</key>
+			<real>180</real>
+		</dict>
+		<key>3E9D82C1-4E56-4D72-9C1B-100000000002</key>
+		<dict>
+			<key>xpos</key>
+			<real>270</real>
+			<key>ypos</key>
+			<real>180</real>
+		</dict>
+		<key>3E9D82C1-4E56-4D72-9C1B-100000000003</key>
+		<dict>
+			<key>xpos</key>
+			<real>520</real>
+			<key>ypos</key>
+			<real>60</real>
+		</dict>
+		<key>3E9D82C1-4E56-4D72-9C1B-100000000004</key>
+		<dict>
+			<key>xpos</key>
+			<real>520</real>
+			<key>ypos</key>
+			<real>180</real>
+		</dict>
+		<key>3E9D82C1-4E56-4D72-9C1B-100000000005</key>
+		<dict>
+			<key>xpos</key>
+			<real>520</real>
+			<key>ypos</key>
+			<real>300</real>
+		</dict>
+	</dict>
+	<key>userconfigurationconfig</key>
+	<array>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>ss</string>
+				<key>placeholder</key>
+				<string>ss</string>
+				<key>required</key>
+				<true/>
+				<key>trim</key>
+				<true/>
+			</dict>
+			<key>description</key>
+			<string>在 Alfred 中唤出 Screen Sharing 远程桌面列表的关键词</string>
+			<key>label</key>
+			<string>触发关键词</string>
+			<key>type</key>
+			<string>textfield</string>
+			<key>variable</key>
+			<string>keyword</string>
+		</dict>
+		<dict>
+			<key>config</key>
+			<dict>
+				<key>default</key>
+				<string>standard</string>
+				<key>pairs</key>
+				<array>
+					<array>
+						<string>标准模式直连（跳过弹窗）</string>
+						<string>standard</string>
+					</array>
+					<array>
+						<string>每次询问（标准 / 高性能）</string>
+						<string>ask</string>
+					</array>
+				</array>
+			</dict>
+			<key>description</key>
+			<string>选择打开远程桌面时是否自动跳过「选择屏幕共享类型」弹窗</string>
+			<key>label</key>
+			<string>连接模式</string>
+			<key>type</key>
+			<string>popupbutton</string>
+			<key>variable</key>
+			<string>connection_mode</string>
+		</dict>
+	</array>
+	<key>version</key>
+	<string>1.1.0</string>
+	<key>webaddress</key>
+	<string></string>
+</dict>
+</plist>
